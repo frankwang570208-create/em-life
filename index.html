@@ -351,6 +351,16 @@ th,td{border-color:var(--line)}
 
 <script src="three.min.js"></script>
 <script>
+// 3D 安全啟動：裝置不能顯示 3D 時，頁面其他功能照常可用
+window.makeRenderer=function(stage){
+  try{const r=new THREE.WebGLRenderer({antialias:true,alpha:true});if(!r.getContext())throw 0;return r;}
+  catch(e){
+    const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-weight:800;color:#14224a;font-size:1.05rem';
+    d.textContent='這台裝置現在不能顯示 3D 畫面。請用 Safari 或 Chrome 重新開啟；右邊的操作、記錄表和預測挑戰都還能用。';
+    stage.appendChild(d);
+    return {domElement:document.createElement('canvas'),shadowMap:{},setPixelRatio(){},setSize(){},render(){},getContext(){return null}};
+  }
+};
 // 電池外觀：和電動機網頁一樣，正極那端金色、其他深藍色、印 1.5V
 window.batMat=(function(){let cache=null;return function(){
   if(cache)return cache;
@@ -402,7 +412,7 @@ const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const YUP=6.6, YDOWN=3.35;
 function build(){
   const stage=$('estage');
-  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  const renderer=window.makeRenderer(stage);
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   stage.prepend(renderer.domElement);
@@ -882,7 +892,7 @@ function topSVG(o){
 
 // ---------- 3D 場景 ----------
 const stage=$('stage');
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+const renderer=window.makeRenderer(stage);
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 stage.prepend(renderer.domElement);
