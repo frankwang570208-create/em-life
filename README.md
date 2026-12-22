@@ -8,4 +8,4 @@
 
 每個實驗都有實驗操作、預測挑戰、想一想，以及朗讀。
 
-網址：https://frankwang570208-create.github.io/em-life/
+網址：https://frankwang570208-create.github.io/electric-life/
