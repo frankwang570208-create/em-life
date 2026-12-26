@@ -1007,12 +1007,12 @@ function label(t,col='#14204a',bgc='rgba(251,243,220,.96)',w=1.6){
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(w,w/2,1);s.renderOrder=5;return s;
 }
 // 桌面
-const table=mesh(new THREE.BoxGeometry(20,.6,21),M(0xe9ddbd,{roughness:.85}),1.5,-.3,.3);table.castShadow=false;scene.add(table);
+const table=mesh(new THREE.BoxGeometry(16.5,.6,16.6),M(0xe9ddbd,{roughness:.85}),2.3,-.3,.25);table.castShadow=false;scene.add(table);
 // 桌上的「北」箭頭
 const na=new THREE.Group();
 const arrowShape=new THREE.Shape();arrowShape.moveTo(0,1.2);arrowShape.lineTo(.8,0);arrowShape.lineTo(.3,0);arrowShape.lineTo(.3,-1.2);arrowShape.lineTo(-.3,-1.2);arrowShape.lineTo(-.3,0);arrowShape.lineTo(-.8,0);
 const am=new THREE.Mesh(new THREE.ShapeGeometry(arrowShape),new THREE.MeshBasicMaterial({color:0xd9342b}));am.rotation.x=-Math.PI/2;am.position.y=.02;na.add(am);
-const nl=label('北','#d9342b');nl.position.set(0,.9,-1.9);na.add(nl);na.position.set(-6,0,-6);scene.add(na);
+const nl=label('北','#d9342b');nl.position.set(0,.9,-1.9);na.add(nl);na.position.set(-4.9,0,-5.6);scene.add(na);
 // 指北針
 const comp=new THREE.Group();scene.add(comp);
 comp.add(mesh(new THREE.CylinderGeometry(3.15,3.3,.5,64),M(0x1e2b5c,{roughness:.4}),0,.25,0));
@@ -1038,8 +1038,8 @@ const blocks=[5.2,-5.2].map(z=>{const b=mesh(new THREE.BoxGeometry(.9,1,.9),M(0x
 // 指北針墊塊（導線在下方時）
 const pads=[[2.4,0],[-2.4,0]].map(([x,z])=>{const b=mesh(new THREE.BoxGeometry(.7,.32,1.6),M(0x6e4322,{roughness:.8}),x,.16,z);scene.add(b);return b;});
 // 電池
-const batG=new THREE.Group();batG.position.set(4,.62,8.6);scene.add(batG);
-const holder=mesh(new THREE.BoxGeometry(5.6,.5,1.6),M(0x3a3f47),4,.25,8.6);scene.add(holder);
+const batG=new THREE.Group();batG.position.set(4,.62,7.3);scene.add(batG);
+const holder=mesh(new THREE.BoxGeometry(5.6,.5,1.6),M(0x3a3f47),4,.25,7.3);scene.add(holder);
 const cells=[];
 function buildCells(n){
   cells.forEach(c=>batG.remove(c));cells.length=0;
@@ -1054,7 +1054,7 @@ function buildCells(n){
 buildCells(1);
 const plus=label('＋','#d9342b');plus.position.set(-2.1,1.4,0);batG.add(plus);
 const minus=label('－','#1d2b3a');minus.position.set(2.1,1.4,0);batG.add(minus);
-const bl=label('電池','#fff','rgba(36,58,130,.96)',1.8);bl.position.set(4,2.6,9.6);scene.add(bl);
+const bl=label('電池','#fff','rgba(36,58,130,.96)',1.8);bl.position.set(4,2.6,8.3);scene.add(bl);
 // 開關
 const swBase=mesh(new THREE.BoxGeometry(1.4,.2,3.4),M(0x34508f),9,.1,0);scene.add(swBase);
 const swPivot=new THREE.Group();swPivot.position.set(9,.32,1.2);scene.add(swPivot);
@@ -1073,8 +1073,8 @@ const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 function polyPath(pts){const p=new THREE.CurvePath();for(let i=0;i<pts.length-1;i++)p.add(new THREE.LineCurve3(pts[i],pts[i+1]));return p;}
 function buildWire(h){
   const lx=S.bat===1?1.95:1.95, rx=6.05;
-  const A=[V(lx,.62,8.6),V(1,.62,8.6),V(0,.16,8.6),V(0,.16,6.6),V(0,h,5.2),V(0,h,-5.2),V(0,.16,-6.6),V(0,.16,-8.6),V(9,.16,-8.6),V(9,.16,-1.2)];
-  const B=[V(9,.16,1.2),V(9,.16,8.6),V(7,.62,8.6),V(rx,.62,8.6)];
+  const A=[V(lx,.62,7.3),V(1,.62,7.3),V(0,.16,7.3),V(0,.16,6.2),V(0,h,5.2),V(0,h,-5.2),V(0,.16,-6.2),V(0,.16,-7.3),V(9,.16,-7.3),V(9,.16,-1.2)];
+  const B=[V(9,.16,1.2),V(9,.16,7.3),V(7,.62,7.3),V(rx,.62,7.3)];
   [wireA,wireB].forEach(w=>{if(w){scene.remove(w);w.geometry.dispose();}});
   wireA=mesh(new THREE.TubeGeometry(polyPath(A),260,.13,10,false),wireMat);
   wireB=mesh(new THREE.TubeGeometry(polyPath(B),80,.13,10,false),wireMat);
