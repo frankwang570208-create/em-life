@@ -276,6 +276,9 @@ b{color:#ffe6a6}
  .panel,.card{padding:8px 10px}
  .hint{font-size:.7rem}
 }
+/* 操作提示顯示 5 秒後淡出，不擋住器材 */
+.hint{pointer-events:none;animation:hintout .6s ease 5s forwards}
+@keyframes hintout{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
