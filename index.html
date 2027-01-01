@@ -276,6 +276,9 @@ b{color:#ffe6a6}
  .panel,.card{padding:8px 10px}
  .hint{font-size:.7rem}
 }
+/* PhET 連結按鈕 */
+a.phet{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:6px 18px;border-radius:16px;background:var(--sky);color:#fff;font-weight:800;text-decoration:none;border:1.5px solid rgba(243,194,79,.6)}
+a.phet:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 /* 操作提示顯示 5 秒後淡出，不擋住器材 */
 .hint{pointer-events:none;animation:hintout .6s ease 5s forwards}
 @keyframes hintout{to{opacity:0;visibility:hidden}}
@@ -313,7 +316,9 @@ b{color:#ffe6a6}
    <dt>改變什麼</dt><dd>鐵芯材質（吸管、木棒、鋁棒、鐵棒）、線圈圈數、電池數量（串聯或並聯）。一次只改變一個。</dd>
    <dt>觀察什麼</dt><dd>電磁鐵吸起幾根迴紋針（數量越多，磁力越強）。</dd>
    <dt>器材</dt><dd>漆包線、吸管、各種鐵芯、電池、開關、迴紋針。</dd></dl>
-   <button class="go" data-go="2">開始實驗二</button></div>
+   <button class="go" data-go="2">開始實驗二</button>
+   <p style="margin:10px 0 4px">想看電磁鐵周圍的磁場，也可以開啟 PhET 線上模擬（另開新分頁）。</p>
+   <a class="phet" href="https://phet.colorado.edu/sims/html/magnets-and-electromagnets/latest/magnets-and-electromagnets_all.html?locale=zh_TW" target="_blank" rel="noopener">開啟 PhET 模擬：磁鐵與電磁鐵 ↗</a></div>
   <div class="card k3"><h3>做實驗前的小提醒</h3>
    <p>每次通電只要幾秒鐘，看完結果就打開開關，電線和電池才不會變熱。</p>
    <p>漆包線兩端的漆要用砂紙刮乾淨，電流才通得過。</p>
@@ -444,6 +449,7 @@ b{color:#ffe6a6}
   <div class="card k1"><h3>5 公平的比較：控制變因</h3><p>想知道哪一個條件會影響磁力，一次只改變<b>一個</b>條件（操縱變因），其他條件都保持一樣（控制變因），再比較吸起的迴紋針數量（應變變因）。</p><p>如果同時改了圈數和電池，就分不出是誰讓磁力變強。</p></div>
   <div class="card k2"><h3>延伸：電磁鐵也有 N 極和 S 極 <span class="tag">延伸</span></h3><p>用指北針靠近電磁鐵的一端，可以找出這一端是 N 極還是 S 極。</p><p>把電池正負極對調，電流方向相反，電磁鐵的 N 極和 S 極也會對調。</p></div>
   <div class="card k3"><h3>生活中的電磁鐵</h3><p>廢鐵場的起重機用電磁鐵吸起廢鐵，斷電就放下。電鈴、喇叭、馬達、磁浮列車裡也有電磁鐵。</p></div>
+  <div class="card k1"><h3>延伸：PhET 線上模擬 <span class="tag">延伸</span></h3><p>科羅拉多大學 PhET 的「磁鐵與電磁鐵」模擬，可以改變電池電壓和線圈圈數，用指北針和磁場圖看電磁鐵的磁力和 N、S 極。</p><a class="phet" href="https://phet.colorado.edu/sims/html/magnets-and-electromagnets/latest/magnets-and-electromagnets_all.html?locale=zh_TW" target="_blank" rel="noopener">開啟 PhET 模擬：磁鐵與電磁鐵 ↗</a></div>
   <div class="card k4"><h3>安全小提醒</h3><p>漆包線外面的漆不導電，接電池的兩端要先用砂紙刮乾淨。電池串聯越多，電線越容易發熱，每次通電幾秒就好，數完就斷電。不可以用家裡的插座做實驗。</p></div>
  </section>
 </main>
