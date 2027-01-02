@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電磁與生活・老師看全班送出</title>
+<meta name="claude:search" content="國小六年級自然「電磁與生活」互動實驗的老師頁：老師用 Google 登入，查看學生從電流磁效應、電磁鐵吸力、電動機第二關紀錄表送出的實驗紀錄與「我的發現」，可依實驗與班級篩選、看送出人數與平均預測正確率、展開每位學生的紀錄、複製成試算表格式或刪除。深藍灰標題列、白卡片和清楚表格。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* 老師頁：專業風（深藍灰標題列、白卡片、清楚的表格與數字），適合投影 */
+:root{color-scheme:light;--bg:#eef2f6;--ink:#1e2a38;--mute:#5b6b7c;--line:#d7dee6;--navy:#1f3a5f;--navy2:#2c4f7c;--acc:#2f80c9;--ok:#1f8a55;--warn:#c0392b;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+header{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff}
+header .in,main{max-width:1280px;margin:0 auto;padding:14px 20px}
+h1{margin:0;font-size:clamp(24px,3.6vw,34px);font-weight:900;letter-spacing:.02em}
+header p{margin:4px 0 0;color:#d6e2f0;font-size:15px}
+button{font:inherit;font-weight:700;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:6px 16px;cursor:pointer;background:#fff;color:var(--navy)}
+button:hover{background:#f3f6fa}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.pri:hover{background:#286fae}
+button.del{color:var(--warn);border-color:#efc9c4;background:#fff}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #8fc1ee;outline-offset:2px}
+select{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:4px 12px;background:#fff;color:var(--ink)}
+label{font-weight:700;color:var(--mute);display:inline-flex;align-items:center;gap:8px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}
+#who{font-weight:700;color:var(--navy)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 8px rgb(31 58 95/.06);margin:14px 0}
+.card.scroll{padding:0}
+#msg{font-weight:700;color:var(--mute);min-height:1.4em}#msg.warn{color:var(--warn)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 4px}
+.stats div{background:#fff;border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:12px;padding:12px 16px;color:var(--mute);font-weight:700}
+.stats div:nth-child(2){border-left-color:var(--ok)}.stats div:nth-child(3){border-left-color:#e0a030}
+.stats b{display:block;font-size:clamp(30px,4vw,42px);line-height:1.1;color:var(--ink);font-weight:900}
+@media(max-width:600px){.stats{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#f3f6fa;color:var(--navy);font-size:15px;white-space:nowrap;position:sticky;top:0}
+tbody tr:not(.d):nth-child(4n+1) td{background:#fbfcfe}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+td.f{max-width:30em;white-space:pre-wrap}
+tr.d td{background:#f6f9fc;font-size:15px;color:#334455;border-left:4px solid var(--acc)}
+tr.d pre{margin:0;white-space:pre-wrap;font:inherit}
+.scroll{overflow:auto;max-height:70vh}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>電磁與生活・學生送出的結果</h1><p>學生在電流磁效應、電磁鐵吸力、電動機第二關的紀錄表按「送出」後，紀錄和「我的發現」會出現在這裡。同一位學生（同實驗、班級、座號）重複送出只留最新一筆。只有老師的 Google 帳號看得到。</p></div></header>
+<main>
+<div class="bar"><span id="who">還沒登入</span><button class="pri" id="bIn">老師登入（Google）</button><button id="bOut" hidden>登出</button></div>
+<p id="msg"></p>
+<section id="box" hidden>
+  <div class="bar">
+    <label>實驗 <select id="fLab"><option value="">全部</option></select></label>
+    <label>班級 <select id="fCls"><option value="">全部</option></select></label>
+    <button id="bReload">重新整理</button>
+    <button id="bCopy">複製成試算表格式</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="card scroll"><table><thead><tr><th>最後送出</th><th>送出次數</th><th>實驗</th><th>班級</th><th>座號</th><th>姓名</th><th>紀錄項數</th><th>預測正確</th><th>挑戰／想一想</th><th>我的發現</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+</main>
+<script src="firebase-config.js"></script>
+<script>window.SM_FIREBASE=window.EM_FIREBASE</script>
+<script type="module">
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const say=(t,w)=>{$('msg').textContent=t||'';$('msg').className=w?'warn':''};
+const C=window.SM_FIREBASE;
+if(!C||!C.apiKey){say('還沒設定 Firebase：請把設定碼放進 firebase-config.js。',true);$('bIn').disabled=true}
+else{
+const V='13.4.0',U=n=>`https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`;
+let au,fs,auth,db,rows=[];
+try{
+  const [ap,a,f]=await Promise.all([import(U('app')),import(U('auth')),import(U('firestore'))]);au=a;fs=f;
+  const app=(ap.getApps().find(a=>a.name==='em-teacher')||ap.initializeApp(C,'em-teacher'));auth=au.getAuth(app);db=fs.getFirestore(app);
+}catch(e){say('連不上 Firebase（這個網頁要放在 GitHub 網站上才能連線）。',true)}
+if(auth){
+  $('bIn').onclick=async()=>{try{await au.signInWithPopup(auth,new au.GoogleAuthProvider())}catch(e){say('登入沒有成功：'+(e.code||e.message),true)}};
+  $('bOut').onclick=()=>au.signOut(auth);
+  au.onAuthStateChanged(auth,u=>{
+    const teacher=u&&!u.isAnonymous;
+    $('who').textContent=teacher?`已登入：${u.email}`:'還沒登入';$('bIn').hidden=!!teacher;$('bOut').hidden=!teacher;$('box').hidden=!teacher;
+    if(teacher)load();else{rows=[];$('tb').innerHTML='';}
+  });
+}
+const fmt=t=>{if(!t||!t.toDate)return'';const d=t.toDate(),p=n=>String(n).padStart(2,'0');return `${d.getMonth()+1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`};
+async function load(){
+  say('讀取中…');
+  try{
+    const q=fs.query(fs.collection(db,'submissions'),fs.orderBy('createdAt','desc'),fs.limit(1000));
+    const snap=await fs.getDocs(q);rows=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>String(r.lab||'').startsWith('電磁與生活'));
+    fill('fLab',[...new Set(rows.map(r=>r.lab))]);fill('fCls',[...new Set(rows.map(r=>r.cls))].sort());
+    draw();say(rows.length?'':'還沒有學生送出。');
+  }catch(e){say('讀不到資料：'+(e.code==='permission-denied'?'這個 Google 帳號不是規則裡的老師帳號。':(e.code||e.message)),true)}
+}
+function fill(id,vals){const s=$(id),cur=s.value;s.innerHTML='<option value="">全部</option>'+vals.filter(Boolean).map(v=>`<option>${esc(v)}</option>`).join('');s.value=vals.includes(cur)?cur:''}
+const shown=()=>rows.filter(r=>(!$('fLab').value||r.lab===$('fLab').value)&&(!$('fCls').value||r.cls===$('fCls').value));
+function draw(){
+  const list=shown(),n=list.length,avg=n?Math.round(list.reduce((a,r)=>a+(r.total?r.correct/r.total:0),0)/n*100):0;
+  $('stats').innerHTML=`<div><b>${n}</b>送出人數</div><div><b>${list.filter(r=>r.find).length}</b>寫了我的發現</div><div><b>${avg}%</b>平均預測正確率</div>`;
+  $('tb').innerHTML=list.map(r=>`<tr><td>${esc(fmt(r.createdAt))}</td><td class="n">${esc(r.count||1)}</td><td>${esc(r.lab)}</td><td>${esc(r.cls)}</td><td>${esc(r.no)}</td><td>${esc(r.name)}</td><td class="n">${esc(r.total)}</td><td class="n">${esc(r.correct)}</td><td>${esc(r.rule)}</td><td class="f">${esc(r.find)}</td><td><button data-open="${esc(r.id)}">紀錄</button> <button class="del" data-del="${esc(r.id)}">刪除</button></td></tr><tr class="d" id="d-${esc(r.id)}" hidden><td colspan="11"><pre>${esc((r.records||[]).join('\n'))}</pre></td></tr>`).join('');
+}
+$('fLab').onchange=draw;$('fCls').onchange=draw;$('bReload').onclick=load;
+$('tb').addEventListener('click',async e=>{
+  const o=e.target.closest('[data-open]');if(o){const d=document.getElementById('d-'+o.dataset.open);if(d)d.hidden=!d.hidden;return}
+  const x=e.target.closest('[data-del]');if(!x)return;
+  if(x.dataset.sure!=='1'){x.dataset.sure='1';x.textContent='確定刪除？';setTimeout(()=>{x.dataset.sure='';x.textContent='刪除'},4000);return}
+  try{await fs.deleteDoc(fs.doc(db,'submissions',x.dataset.del));rows=rows.filter(r=>r.id!==x.dataset.del);draw();say('已刪除一份。')}catch(err){say('刪除沒有成功：'+(err.code||err.message),true)}
+});
+$('bCopy').onclick=async()=>{
+  const clean=v=>String(v==null?'':v).replace(/[\t\n\r]+/g,' ');
+  const t=[['最後送出','送出次數','實驗','班級','座號','姓名','紀錄項數','預測正確','挑戰／想一想','我的發現'].join('\t'),...shown().map(r=>[fmt(r.createdAt),r.count||1,r.lab,r.cls,r.no,r.name,r.total,r.correct,r.rule,r.find].map(clean).join('\t'))].join('\n');
+  try{await navigator.clipboard.writeText(t);say('已複製，可以直接貼到 Google 試算表或 Excel。')}catch(e){say('瀏覽器不讓複製，請再按一次試試。',true)}
+};
+}
+}
+</script>
+</body>
+</html>
